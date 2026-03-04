@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>The 7 Level Quest 😌</title>
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+font-family:Segoe UI;
+background:linear-gradient(135deg,#1c1c1c,#3a3a3a);
+color:white;
+overflow:hidden;
+}
+
+.box{
+background:rgba(255,255,255,0.08);
+padding:40px;
+border-radius:20px;
+text-align:center;
+box-shadow:0 15px 40px rgba(0,0,0,0.4);
+max-width:500px;
+}
+
+button{
+padding:12px 25px;
+font-size:17px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+margin:10px;
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.1);
+}
+
+.mainBtn{
+background:#ff4e78;
+color:white;
+}
+
+.altBtn{
+background:#444;
+color:white;
+}
+
+.runBtn{
+background:#444;
+color:white;
+position:absolute;
+}
+
+.spark{
+position:absolute;
+width:5px;
+height:5px;
+background:#ff4e78;
+border-radius:50%;
+animation:float 4s linear infinite;
+}
+
+@keyframes float{
+from{transform:translateY(100vh)}
+to{transform:translateY(-10vh)}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="box" id="box">
+
+<h2>Welcome to a 7 Level Quest 😌</h2>
+<p>Let's see how far you make it...</p>
+
+<button class="mainBtn" onclick="level1()">Start</button>
+
+</div>
+
+<script>
+
+function level1(){
+
+document.getElementById("box").innerHTML=`
+
+<h2>Level 1</h2>
+
+<p>Be honest...</p>
+
+<h3>When you first saw me, what was your first thought?</h3>
+
+<button class="mainBtn" onclick="level2()">Hmm he seems interesting 🤔</button>
+<button class="altBtn" onclick="level2()">Why is he looking at me like that 😅</button>
+<button class="altBtn" onclick="level2()">Okay… who is this guy 😌</button>
+
+`;
+
+}
+
+function level2(){
+
+document.getElementById("box").innerHTML=`
+
+<h2>Level 2</h2>
+
+<h3>What category do I fall into?</h3>
+
+<button class="mainBtn" onclick="level3()">Mysterious 😎</button>
+<button class="altBtn" onclick="level3()">Funny</button>
+<button class="altBtn" onclick="level3()">A little annoying</button>
+
+`;
+
+}
+
+function level3(){
+
+document.getElementById("box").innerHTML=`
+
+<h2>Level 3</h2>
+
+<h3>If we were in a movie, what would it be?</h3>
+
+<button class="mainBtn" onclick="level4()">Comedy</button>
+<button class="altBtn" onclick="level4()">Adventure</button>
+<button class="altBtn" onclick="level4()">Chaos 😂</button>
+
+`;
+
+}
+
+function level4(){
+
+document.getElementById("box").innerHTML=`
+
+<h2>Level 4</h2>
+
+<h3>Quick honesty test...</h3>
+
+<p>Am I at least a little fun to talk to?</p>
+
+<button class="mainBtn" onclick="level5()">Okay yes</button>
+<button class="altBtn" onclick="level5()">Maybe sometimes</button>
+
+`;
+
+}
+
+function level5(){
+
+document.getElementById("box").innerHTML=`
+
+<h2>Level 5</h2>
+
+<p>Important rule:</p>
+
+<h3>Do NOT click the pink button</h3>
+
+<button class="mainBtn" onclick="level6()">Don't click</button>
+
+`;
+
+}
+
+function level6(){
+
+document.getElementById("box").innerHTML=`
+
+<h2>Level 6</h2>
+
+<h3>You definitely clicked it didn't you 😏</h3>
+
+<p>One last question...</p>
+
+<button class="mainBtn" onclick="level7()">Continue</button>
+
+`;
+
+}
+
+function level7(){
+
+document.getElementById("box").innerHTML=`
+
+<h2>Final Level</h2>
+
+<h3>Did this quest make you smile even a little?</h3>
+
+<button class="mainBtn" onclick="final()">Maybe 😌</button>
+<button class="altBtn" onclick="final()">Okay yes</button>
+
+`;
+
+}
+
+function final(){
+
+document.body.innerHTML=`
+
+<div style="text-align:center">
+
+<h1>Quest Completed 🎉</h1>
+
+<h2>Reward unlocked:</h2>
+
+<h3>You officially owe me one smile now 😊</h3>
+
+<p>That was the whole mission.</p>
+
+</div>
+
+`;
+
+createSparks();
+
+}
+
+function createSparks(){
+
+setInterval(()=>{
+
+const spark=document.createElement("div");
+
+spark.classList.add("spark");
+
+spark.style.left=Math.random()*window.innerWidth+"px";
+
+spark.style.animationDuration=(Math.random()*3+2)+"s";
+
+document.body.appendChild(spark);
+
+setTimeout(()=>{spark.remove()},4000);
+
+},150);
+
+}
+
+</script>
+
+</body>
+</html>
